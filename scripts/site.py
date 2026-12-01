@@ -212,6 +212,12 @@ def main():
                 OUT / "lod" / "vocab.ttl", OUT / "lod" / "queries.rq"]:
         shutil.copy(src, dl / src.name)
 
+    # おさそいカード(scripts/card_build.py で作ったもの)
+    card = ROOT / "card" / "index.html"
+    if card.exists():
+        (DOCS / "card").mkdir()
+        shutil.copy(card, DOCS / "card" / "index.html")
+
     # トップ
     n_ev = len(set(g.subjects(RDF.type, lod.IC["イベント型"])))
     n_sv = len(set(g.subjects(RDF.type, lod.IC["サービス型"])))
@@ -231,6 +237,8 @@ def main():
 <p>催しと相談は1件ずつURIを持ちます(例: <a href="id/fukuoka-ikiikicenter-20240520-001.html">いきいきセンターふくおか 東第1</a>)。
 会場は施設のURIに、区は e-Stat 統計LODの標準地域コードに、テーマは<a href="theme/index.html">テーマの一覧</a>にリンクしています。</p>
 <h2>ダウンロード</h2><ul>{lis}</ul>
+<h2>使い方の例</h2>
+<ul><li><a href="card/index.html">おさそいカード</a> … 家族などが条件を入れると、合う催しを3件選んで、本人に手渡す紙1枚にします。校区を選ぶと相談先のいきいきセンターも載せます。</li></ul>
 <h2>説明</h2>
 <ul><li><a href="dataset.html">データセットの説明(出典・ライセンス)</a></li>
 <li><a href="vocab.html">独自の語彙</a></li>

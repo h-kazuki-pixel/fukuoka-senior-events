@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>おさそいカード 試作</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=BIZ+UDPMincho:wght@700&display=swap" rel="stylesheet">
+<style>
+/* 設計: 左に「誘う人」が条件を入れる欄、右に本人へ渡す紙1枚。紙はどのテーマでも白地に黒で、印刷した姿のまま見せる。 */
+:root {
+  --bg: #eef2ef;
+  --surface: #ffffff;
+  --ink: #17231f;
+  --muted: #56645e;
+  --line: #c9d2cc;
+  --accent: #0e6a5b;
+  --accent-soft: #d9ebe5;
+  --card-paper: #ffffff;
+  --card-ink: #111111;
+  --card-rule: #111111;
+  --card-soft: #555555;
+  --font-body: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --font-display: "BIZ UDPMincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131a17;
+    --surface: #1c2622;
+    --ink: #e7efeb;
+    --muted: #a3b2ab;
+    --line: #34423c;
+    --accent: #6fcdb9;
+    --accent-soft: #1f3b34;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131a17;
+  --surface: #1c2622;
+  --ink: #e7efeb;
+  --muted: #a3b2ab;
+  --line: #34423c;
+  --accent: #6fcdb9;
+  --accent-soft: #1f3b34;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.7; }
+.page { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; display: flex; flex-direction: column; gap: 20px; }
+header h1 { font-size: 22px; margin: 0; }
+header p { margin: 4px 0 0; color: var(--muted); max-width: 65ch; }
+.tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 4px; padding: 2px 8px; margin-right: 8px; vertical-align: 2px; }
+.work { display: grid; grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 820px) { .work { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.panel h2 { font-size: 16px; margin: 0; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field > label, .field > .legend { font-weight: 700; font-size: 14px; }
+.hint { font-size: 12.5px; color: var(--muted); font-weight: 400; }
+select, input[type="text"], input[type="date"] { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; width: 100%; }
+.checks { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.checks label { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 14px; cursor: pointer; background: var(--bg); }
+.checks input { accent-color: var(--accent); }
+.checks label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button { font: inherit; font-weight: 700; border-radius: 8px; padding: 10px 16px; cursor: pointer; border: 1px solid var(--accent); background: var(--accent); color: var(--surface); }
+.status { font-size: 14px; color: var(--muted); margin: 0; }
+.status strong { color: var(--ink); }
+.preview { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.preview-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.preview-head p { margin: 0; font-size: 14px; color: var(--muted); }
+.sheet-wrap { overflow-x: auto; }
+/* 紙: A4縦の比率。色は固定。 */
+.sheet { background: var(--card-paper); color: var(--card-ink); width: 100%; max-width: 720px; min-width: 300px; border: 1px solid var(--line); padding: 36px 36px 28px; display: flex; flex-direction: column; gap: 18px; }
+.sheet h2 { font-family: var(--font-display); font-size: 34px; line-height: 1.25; margin: 0; letter-spacing: 0.04em; }
+.sheet .to { font-size: 22px; margin: 0; }
+.sheet .lead { font-size: 19px; margin: 0; }
+.ev { border-top: 3px solid var(--card-rule); padding-top: 12px; display: flex; flex-direction: column; gap: 4px; }
+.ev .num { font-size: 15px; font-weight: 700; letter-spacing: 0.08em; }
+.ev .when { font-size: 27px; font-weight: 700; line-height: 1.35; }
+.ev .name { font-size: 22px; font-weight: 700; line-height: 1.4; }
+.ev dl { margin: 4px 0 0; display: grid; grid-template-columns: 5.2em minmax(0, 1fr); gap: 2px 8px; font-size: 19px; }
+.ev dt { font-weight: 700; }
+.ev dd { margin: 0; }
+.ev .tel { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ev.soudan { border-top: 3px double var(--card-rule); margin-top: 6px; }
+.ev .sub { margin: 0; font-size: 18px; }
+.why { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.why span { font-size: 12.5px; border: 1px solid var(--card-soft); color: var(--card-soft); border-radius: 4px; padding: 0 6px; }
+.write { border: 2px solid var(--card-rule); padding: 12px 14px; font-size: 20px; display: flex; flex-direction: column; gap: 10px; }
+.write .line { display: flex; gap: 8px; align-items: baseline; }
+.write .blank { flex: 1; border-bottom: 2px solid var(--card-rule); min-width: 80px; height: 1.4em; }
+.fine { font-size: 13px; color: var(--card-soft); margin: 0; line-height: 1.6; }
+.empty { font-size: 19px; }
+.notes { font-size: 14px; color: var(--muted); max-width: 65ch; }
+.notes h2 { font-size: 15px; color: var(--ink); margin: 0 0 4px; }
+.notes ul { margin: 0; padding-left: 1.2em; }
+[hidden] { display: none !important; }
+@media print {
+  body { background: #fff; }
+  header, .panel, .preview-head, .notes, .why { display: none !important; }
+  .page { padding: 0; max-width: none; }
+  .work { display: block; }
+  .sheet { border: 0; max-width: none; padding: 12mm 14mm; }
+  .ev, .write { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1><span class="tag">試作</span>おさそいカード</h1>
+    <p>誘う人が条件を入れると、合う催しを3件まで選んで、本人に手渡す紙1枚にします。校区を選ぶと、困ったときの相談先(いきいきセンターふくおか)も紙に載せます。催しは福岡市政だより(令和8年4月15日号〜11月15日号)から作ったデータのうち、__FROM_JP__以降の__N__件です。</p>
+  </header>
+
+  <div class="work">
+    <form class="panel" id="cond" autocomplete="off">
+      <h2>さそう相手のこと</h2>
+      <div class="field">
+        <label for="f-ward">お住まいの区</label>
+        <select id="f-ward">
+          <option value="">こだわらない</option>
+          <option>東区</option><option>博多区</option><option>中央区</option><option selected>南区</option><option>城南区</option><option>早良区</option><option>西区</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-school">校区 <span class="hint">任意。相談先のいきいきセンターを紙に載せます</span></label>
+        <select id="f-school"><option value="">選ばない</option></select>
+      </div>
+      <div class="field">
+        <label for="f-age">年代</label>
+        <select id="f-age">
+          <option value="55">50代</option>
+          <option value="62">60〜64歳</option>
+          <option value="70" selected>65〜74歳</option>
+          <option value="80">75歳以上</option>
+        </select>
+      </div>
+      <div class="field">
+        <span class="legend">関心 <span class="hint">選ばなければ全部から探します</span></span>
+        <div class="checks" id="f-themes">
+          <label><input type="checkbox" id="t-move" value="健康・運動">体を動かす</label>
+          <label><input type="checkbox" id="t-talk" value="健康講座,健康相談,介護・認知症">健康や介護の話</label>
+          <label><input type="checkbox" id="t-meet" value="交流・趣味">集まり・趣味</label>
+          <label><input type="checkbox" id="t-learn" value="デジタル,学び・教養">スマホや学び</label>
+          <label><input type="checkbox" id="t-money" value="しごと・お金,暮らし・法律,暮らし・安全">仕事・お金・暮らし</label>
+        </div>
+      </div>
+      <div class="field">
+        <span class="legend">行ける曜日 <span class="hint">選ばなければ毎日</span></span>
+        <div class="checks" id="f-days">
+          <label><input type="checkbox" id="d-mon" value="月">月</label>
+          <label><input type="checkbox" id="d-tue" value="火">火</label>
+          <label><input type="checkbox" id="d-wed" value="水">水</label>
+          <label><input type="checkbox" id="d-thu" value="木">木</label>
+          <label><input type="checkbox" id="d-fri" value="金">金</label>
+          <label><input type="checkbox" id="d-sat" value="土">土</label>
+          <label><input type="checkbox" id="d-sun" value="日">日</label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="checks">
+          <label><input type="checkbox" id="f-free">無料の催しだけ</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-from">いつ以降の催しを探すか</label>
+        <input type="date" id="f-from" value="__FROM__">
+      </div>
+      <div class="field">
+        <label for="f-to">宛名 <span class="hint">任意。紙に印字するだけで、どこにも保存しません</span></label>
+        <input type="text" id="f-to" placeholder="例:お母さん">
+      </div>
+      <div class="field">
+        <label for="f-by">さそう人 <span class="hint">任意</span></label>
+        <input type="text" id="f-by" placeholder="例:長女のあきこ">
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </form>
+
+    <section class="preview" aria-label="カードの見本">
+      <div class="preview-head">
+        <p>この紙を印刷して、本人に手渡します。</p>
+        <button type="button" id="btn-print" hidden>印刷する</button>
+      </div>
+      <p class="status" id="print-note" hidden>この画面の中では印刷できません。ページを自分のサイトに置くと「印刷する」ボタンが出ます。</p>
+      <div class="sheet-wrap"><article class="sheet" id="sheet"></article></div>
+    </section>
+  </div>
+
+  <section class="notes">
+    <h2>この試作について</h2>
+    <ul>
+      <li>選び方は決まった規則です。年齢(下限と上限)と曜日と関心と料金で絞り、同じ区の催し、高齢者に関係する催し、無料、申込不要を先に、日付の近い順に並べます。</li>
+      <li>申込の締切を過ぎた催しと、すでに始まった連続講座は出しません。</li>
+      <li>会場の住所は、市の施設データと照合できたものは番地まで載せます。</li>
+      <li>12月1日号以降の市政だよりはまだ入っていません。新しい号が出たら足します。</li>
+      <li>データの全体とURIは <a href="https://h-kazuki-pixel.github.io/fukuoka-senior-events/">福岡市の健康づくり・高齢者向けの催しと相談</a> で公開しています(CC BY 4.0)。</li>
+      <li>出典:福岡市「福岡市 市政だより(令和8年度)」市政だよりテキスト版 令和8年4月15日号〜11月15日号、「福岡市 いきいきセンターふくおか」一覧(令和6年5月20日現在)、福岡市の施設データ(いずれも福岡市オープンデータ、CC BY 4.0)を加工して作成。</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+const EVENTS = __EVENTS__;
+const IKIIKI = __IKIIKI__;
+const DATA_FROM = '__FROM__';
+
+// ---- 選ぶ規則(画面に依存しない) ----
+const WD = ['日', '月', '火', '水', '木', '金', '土'];
+function pick(events, c) {
+  const out = [];
+  for (const e of events) {
+    const start = e['開始日'], end = e['終了日'] || start, deadline = e['申込締切日'];
+    if (e['開催形式'] === '連続講座' ? start < c.from : end < c.from) continue;  // 終わった催し、始まった連続講座
+    if (deadline && deadline < c.from) continue;        // 申込の締切を過ぎた
+    if (e['最低年齢'] && Number(e['最低年齢']) > c.age) continue;
+    if (e['上限年齢'] && Number(e['上限年齢']) < c.age) continue;
+    if (c.free && e['料金(円)'] !== '0') continue;
+    if (c.themes.length && !c.themes.includes(e['テーマ'])) continue;
+    if (c.days.length && !(e['曜日(原文)'] || '').split(',').some(d => c.days.includes(d))) continue;
+    const why = [];
+    let score = 0;
+    if (c.ward && e['区'] === c.ward) { score += 3; why.push('同じ区'); }
+    if (e['料金(円)'] === '0') { score += 1; why.push('無料'); }
+    if (e['申込要否'] === '不要') { score += 1; why.push('申込不要'); }
+    if (e['シニア関連'] === 'はい') { score += 2; why.push('シニア向け'); }
+    out.push({ e, score, why });
+  }
+  out.sort((a, b) => b.score - a.score || (a.e['開始日'] < b.e['開始日'] ? -1 : a.e['開始日'] > b.e['開始日'] ? 1 : 0));
+  return { total: out.length, top: out.slice(0, 3) };
+}
+function jpTime(t) {
+  const h = Number(t.slice(0, 2)), m = Number(t.slice(3, 5));
+  if (h === 12 && m === 0) return '正午';
+  const half = h < 12 ? '午前' : '午後', hh = h <= 12 ? h : h - 12;
+  return half + hh + '時' + (m ? m + '分' : '');
+}
+function jpDate(d) {
+  return Number(d.slice(5, 7)) + '月' + Number(d.slice(8, 10)) + '日(' + WD.at(new Date(Date.UTC(Number(d.slice(0, 4)), Number(d.slice(5, 7)) - 1, Number(d.slice(8, 10)))).getUTCDay()) + ')';
+}
+function timeRange(a, b) {
+  const s = jpTime(a), e = jpTime(b), half = s.slice(0, 2);
+  return s + '〜' + (e.startsWith(half) && (half === '午前' || half === '午後') ? e.slice(2) : e);
+}
+function whenText(e) {
+  const time = timeRange(e['開始時間'], e['終了時間']);
+  if (e['開始日'] === e['終了日']) return jpDate(e['開始日']) + ' ' + time;
+  let days = e['日程(要約)'] || (jpDate(e['開始日']) + 'から');
+  if (!days.includes('曜') && e['曜日(原文)']) days += '(' + e['曜日(原文)'] + '曜)';
+  return days + ' ' + time;
+}
+function feeText(e) {
+  if (e['料金(円)'] === '0') return '無料' + (e['料金備考'] && e['料金備考'].startsWith('別途') ? '(' + e['料金備考'] + ')' : '');
+  if (e['料金(円)'] === '') return e['料金備考'] || '問い合わせ';
+  return Number(e['料金(円)']).toLocaleString('ja-JP') + '円' + (e['料金備考'] === '1回あたり' ? '(1回)' : '');
+}
+function applyText(e) {
+  if (e['申込要否'] === '不要') return '申し込みはいりません。当日そのまま会場へ';
+  let s = e['申込方法'] + 'で申し込み';
+  if (e['申込締切日']) s += '。' + jpDate(e['申込締切日']) + 'まで';
+  return s;
+}
+
+// ---- 画面 ----
+if (typeof document !== 'undefined') {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  const checked = id => Array.from(document.querySelectorAll('#' + id + ' input:checked')).map(i => i.value);
+  function cond() {
+    return { ward: $('f-ward').value, age: Number($('f-age').value), themes: checked('f-themes').flatMap(v => v.split(',')), school: $('f-school').value, days: checked('f-days'), free: $('f-free').checked, from: $('f-from').value || DATA_FROM };
+  }
+  function render() {
+    const c = cond(), r = pick(EVENTS, c), to = $('f-to').value.trim(), by = $('f-by').value.trim();
+    $('status').innerHTML = '条件に合う催しは <strong>' + r.total + '件</strong>。' + (r.total > 3 ? 'そのうち3件を選びました。' : r.total === 0 ? '区や曜日、関心の条件を広げてみてください。' : '');
+    let h = '<h2>おさそい</h2>';
+    if (to) h += '<p class="to">' + esc(to) + ' へ</p>';
+    if (!r.top.length) {
+      h += '<p class="empty">いまの条件に合う催しは見つかりませんでした。</p>';
+    } else {
+      h += '<p class="lead">行けそうな催しを' + r.top.length + 'つ選びました。いっしょに行きませんか。</p>';
+      r.top.forEach((x, i) => {
+        const e = x.e, addr = (e['施設住所'] || '').replace(/^福岡県福岡市/, '') || e['所在地表記'];
+        const place = e['場所名称'] + (addr ? '(' + addr + ')' : '');
+        h += '<section class="ev"><div class="num">' + (i + 1) + 'つめ</div>' +
+          '<div class="when">' + esc(whenText(e)) + '</div>' +
+          '<div class="name">' + esc(e['イベント名']) + '</div><dl>' +
+          '<dt>ばしょ</dt><dd>' + esc(place) + '</dd>' +
+          '<dt>お金</dt><dd>' + esc(feeText(e)) + '</dd>' +
+          '<dt>申し込み</dt><dd>' + esc(applyText(e)) + '</dd>' +
+          '<dt>電話</dt><dd><span class="tel">' + esc(e['連絡先電話番号']) + '</span> ' + esc(e['連絡先名称']) + '</dd></dl>' +
+          '<div class="why">' + x.why.map(w => '<span>' + esc(w) + '</span>').join('') + '</div></section>';
+      });
+      h += '<div class="write"><div class="line"><span>行く日</span><span class="blank"></span></div><div class="line"><span>いっしょに行く人</span><span class="blank"></span></div></div>';
+    }
+    const ik = IKIIKI.find(k => c.school && k.ward === c.ward && k.schools.includes(c.school));
+    if (ik) {
+      h += '<section class="ev soudan"><div class="num">困ったときの相談先</div>' +
+        '<div class="name">いきいきセンターふくおか ' + esc(ik.name) + '</div>' +
+        '<p class="sub">健康や介護、暮らしのことを相談できる窓口です。相談は無料です。</p><dl>' +
+        '<dt>ばしょ</dt><dd>' + esc(ik.addr) + '</dd>' +
+        '<dt>受付</dt><dd>' + esc(ik.hours) + '</dd>' +
+        '<dt>電話</dt><dd><span class="tel">' + esc(ik.tel) + '</span></dd></dl></section>';
+    }
+    if (by) h += '<p class="to">' + esc(by) + ' より</p>';
+    h += '<p class="fine">日時や内容は変わることがあります。出かける前に電話で確かめてください。出典:福岡市政だより 令和8年4月15日号〜11月15日号ほか(福岡市オープンデータ、CC BY 4.0)を加工して作成。</p>';
+    $('sheet').innerHTML = h;
+  }
+  $('cond').addEventListener('submit', ev => ev.preventDefault());
+  function fillSchools() {
+    const w = $('f-ward').value, cur = $('f-school').value;
+    const list = w ? [...new Set(IKIIKI.filter(k => k.ward === w).flatMap(k => k.schools))].sort((a, b) => a.localeCompare(b, 'ja')) : [];
+    $('f-school').innerHTML = '<option value="">' + (w ? '選ばない' : '先に区を選んでください') + '</option>' + list.map(s => '<option' + (s === cur ? ' selected' : '') + '>' + esc(s) + '</option>').join('');
+    $('f-school').disabled = !w;
+  }
+  $('f-ward').addEventListener('change', fillSchools);
+  fillSchools();
+  $('cond').addEventListener('input', render);
+  let framed = true;
+  try { framed = window.self !== window.top; } catch (err) { framed = true; }
+  if (framed) { $('print-note').hidden = false; }
+  else { $('btn-print').hidden = false; $('btn-print').addEventListener('click', () => { try { window.print(); } catch (err) { $('print-note').hidden = false; } }); }
+  render();
+}
+if (typeof module !== 'undefined') module.exports = { pick, whenText, feeText, applyText, jpDate, jpTime, EVENTS, IKIIKI };
+</script>
+</body>
+</html>

@@ -35,6 +35,7 @@
 | `MAPPING.md` | 標準の32項目との対応、記入率、会場と施設の照合のしかた |
 | `docs/` | GitHub Pages のサイト。ダウンロード用のファイルも `docs/download/` に置いています |
 | `agent/` | このデータを使った電話案内(音声アシスタント)のプロンプトと、そこに入れる一覧 |
+| `card/` | おさそいカード。家族などが条件を入れると、合う催しを3件選んで本人に手渡す紙1枚にするページ。`scripts/card_build.py` で作り、サイトの `card/` に置きます |
 
 ## LODとして
 
@@ -60,6 +61,7 @@
 pip install -r requirements.txt
 python3 scripts/build.py
 python3 scripts/lod.py
+python3 scripts/card_build.py 2026-12-01   # この日以降の催しでカードを作る
 python3 scripts/site.py
 ```
 
