@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>おさそい — 家族が誘い、本人は電話で聞く | 福岡市の健康づくり・高齢者向けの催しと相談</title>
+<style>
+:root { --ink:#17231f; --muted:#56645e; --line:#c9d2cc; --accent:#0e6a5b; --soft:#eef2ef; }
+body { font-family:"BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif; max-width:46rem; margin:2rem auto 6rem;
+  padding:0 1.1rem; color:var(--ink); line-height:1.8; background:#fbfcfb; font-size:17px; }
+a { color:var(--accent); }
+h1 { font-size:1.7rem; line-height:1.4; margin:.2rem 0 .4rem; }
+h2 { font-size:1.25rem; margin:2.2rem 0 .6rem; padding-top:.6rem; border-top:1px solid var(--line); }
+.lead { font-size:1.08rem; }
+.note { background:var(--soft); padding:.8rem 1rem; border-radius:.4rem; font-size:.95rem; }
+nav { font-size:.9rem; margin-bottom:1.2rem; }
+.doors { display:grid; grid-template-columns:repeat(auto-fit,minmax(16rem,1fr)); gap:1rem; margin:1rem 0; }
+.door { border:1px solid var(--line); border-radius:.5rem; padding:1rem 1.1rem; background:#fff; }
+.door h3 { margin:0 0 .3rem; font-size:1.12rem; }
+.door p { margin:.3rem 0; }
+.btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; padding:.55rem 1.1rem; border-radius:.4rem; font-weight:700; margin-top:.4rem; }
+ol.say li { margin:.35rem 0; }
+.say q { font-weight:700; quotes:"「" "」"; }
+.flow { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; font-size:.95rem; margin:.8rem 0; }
+.flow span { border:1px solid var(--line); background:#fff; border-radius:.35rem; padding:.3rem .6rem; }
+.flow b { color:var(--muted); font-weight:400; }
+footer { margin-top:3rem; font-size:.82rem; color:var(--muted); border-top:1px solid var(--line); padding-top:.8rem; }
+</style>
+</head>
+<body>
+<nav><a href="../index.html">データセットのトップ</a> ・ <a href="../card/index.html">おさそいカード</a></nav>
+
+<h1>おさそい — 家族が誘い、本人は電話で聞く</h1>
+<p class="lead">福岡市には、高齢の方向けの健康教室や相談の窓口がたくさんあります。けれども情報は広報紙の中にあり、本人には届きにくいままです。この作品は、市のオープンデータから作った催しと相談のデータを使い、本人には画面を使わせずに届けます。</p>
+<div class="note">個人が作った試作で、福岡市の公式の窓口ではありません。案内の内容は、出かける前に問い合わせ先で確かめてください。</div>
+
+<h2>入口は2つ</h2>
+<div class="doors">
+  <div class="door">
+    <h3>おさそいカード(誘う人が使う)</h3>
+    <p>家族や支援者が、本人の区・年代・関心・行ける曜日を入れると、合う催しを3つ選んで、大きな字の紙1枚にします。校区を選ぶと、困ったときの相談先(いきいきセンターふくおか)も載ります。印刷して手渡します。</p>
+    <a class="btn" href="../card/index.html">カードを作ってみる</a>
+  </div>
+  <div class="door">
+    <h3>おさそい電話(本人が聞く)</h3>
+    <p>本人が声で聞ける入口の試作です。区と関心を答えると、催しや相談の窓口を一つずつ、ゆっくり案内します。電話番号は一桁ずつ二回読み上げます。</p>
+    <p>このページでは、画面右下の「話しかける」から試せます。</p>
+  </div>
+</div>
+
+<h2>おさそい電話の試し方</h2>
+<ol class="say">
+  <li>画面右下の「話しかける」を押し、同意してからマイクの使用を許可します。声を出せない場所では、文字で入れることもできます。</li>
+  <li>区を聞かれたら、たとえば <q>南区です</q> と答えます。</li>
+  <li><q>催しに出かけたい</q> か <q>相談したいことがある</q> のどちらかを言います。</li>
+  <li>関心を聞かれたら、<q>健康の話</q> <q>体を動かすこと</q> などと答えます。</li>
+  <li>案内のあと <q>電話番号を教えて</q> と言うと、問い合わせ先の番号を読み上げます。<q>ほかには</q> と言うと次の催しを案内します。</li>
+</ol>
+<p>相談の例: <q>早良区です</q> → <q>相談したい</q> → <q>介護のこと</q> → 校区を聞かれたら <q>四箇田</q>。担当のいきいきセンターを案内します。</p>
+
+<h2>ご利用の前に</h2>
+<ul>
+  <li>話しかけられるのは、全体で1日20回、同時に2人までです。混んでいるときは少し待つか、時間をおいてお試しください。</li>
+  <li>会話の文字の記録は、改善のため30日間保存し、その後消えます。声の録音は保存しません。会話は音声AIサービス(ElevenLabs)を通して処理されます。</li>
+  <li>名前、住所、電話番号など、ご自分の個人情報は話さないでください。</li>
+  <li>案内するのは、市政だより(令和8年11月15日号まで)に載った12月1日以降の催しと、相談の窓口です。新しい号が出たら更新します。</li>
+</ul>
+
+<h2>しくみ</h2>
+<div class="flow">
+  <span>市政だより テキスト版</span><b>＋</b><span>いきいきセンター一覧</span><b>＋</b><span>市の施設データ</span><b>→</b>
+  <span>催しと相談のデータ(CSV・RDF)</span><b>→</b><span>おさそいカード</span><b>／</b><span>おさそい電話</span>
+</div>
+<p>データは<a href="../index.html">「福岡市の健康づくり・高齢者向けの催しと相談」</a>として公開しています。カードも電話も、このデータから「今日以降に参加できるもの」「申込締切を過ぎていないもの」を選んで使っています。電話の案内には、このデータから作った一覧を渡しています。AIが一覧にない催しを作らないよう、一覧にないことは「いまの一覧にはありません」と答えるように指示しています。</p>
+
+<footer>個人が福岡市のオープンデータ(CC BY 4.0)を加工して作ったものです。福岡市の公式のサービスではありません。データの出典とライセンスは<a href="../dataset.html">データセットの説明</a>にあります。</footer>
+
+<elevenlabs-convai agent-id="agent_3301m8nqhpf3e0eb1y892b9pf3ts"></elevenlabs-convai>
+<script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+</body>
+</html>
