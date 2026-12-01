@@ -1,0 +1,104 @@
+@prefix ex: <https://h-kazuki-pixel.github.io/fukuoka-senior-events/vocab#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://h-kazuki-pixel.github.io/fukuoka-senior-events/theme/しごと・お金> a skos:Concept ;
+    skos:inScheme <https://h-kazuki-pixel.github.io/fukuoka-senior-events/theme/> ;
+    skos:prefLabel "しごと・お金"@ja .
+
+<https://h-kazuki-pixel.github.io/fukuoka-senior-events/theme/デジタル> a skos:Concept ;
+    skos:inScheme <https://h-kazuki-pixel.github.io/fukuoka-senior-events/theme/> ;
+    skos:prefLabel "デジタル"@ja .
+
+<https://h-kazuki-pixel.github.io/fukuoka-senior-events/theme/交流・趣味> a skos:Concept ;
+    skos:inScheme <https://h-kazuki-pixel.github.io/fukuoka-senior-events/theme/> ;
+    skos:prefLabel "交流・趣味"@ja .
+
+<https://h-kazuki-pixel.github.io/fukuoka-senior-events/theme/介護・認知症> a skos:Concept ;
+    skos:inScheme <https://h-kazuki-pixel.github.io/fukuoka-senior-events/theme/> ;
+    skos:prefLabel "介護・認知症"@ja .
+
+<https://h-kazuki-pixel.github.io/fukuoka-senior-events/theme/健康・運動> a skos:Concept ;
+    skos:inScheme <https://h-kazuki-pixel.github.io/fukuoka-senior-events/theme/> ;
+    skos:prefLabel "健康・運動"@ja .
+
+<https://h-kazuki-pixel.github.io/fukuoka-senior-events/theme/健康相談> a skos:Concept ;
+    skos:inScheme <https://h-kazuki-pixel.github.io/fukuoka-senior-events/theme/> ;
+    skos:prefLabel "健康相談"@ja .
+
+<https://h-kazuki-pixel.github.io/fukuoka-senior-events/theme/健康講座> a skos:Concept ;
+    skos:inScheme <https://h-kazuki-pixel.github.io/fukuoka-senior-events/theme/> ;
+    skos:prefLabel "健康講座"@ja .
+
+<https://h-kazuki-pixel.github.io/fukuoka-senior-events/theme/学び・教養> a skos:Concept ;
+    skos:inScheme <https://h-kazuki-pixel.github.io/fukuoka-senior-events/theme/> ;
+    skos:prefLabel "学び・教養"@ja .
+
+<https://h-kazuki-pixel.github.io/fukuoka-senior-events/theme/暮らし・安全> a skos:Concept ;
+    skos:inScheme <https://h-kazuki-pixel.github.io/fukuoka-senior-events/theme/> ;
+    skos:prefLabel "暮らし・安全"@ja .
+
+<https://h-kazuki-pixel.github.io/fukuoka-senior-events/theme/暮らし・法律> a skos:Concept ;
+    skos:inScheme <https://h-kazuki-pixel.github.io/fukuoka-senior-events/theme/> ;
+    skos:prefLabel "暮らし・法律"@ja .
+
+ex:シニア関連 a rdf:Property ;
+    rdfs:label "シニア関連"@ja ;
+    rdfs:comment "高齢者に関係する内容か(判定規則は SCHEMA.md)"@ja .
+
+ex:シニア関連の根拠 a rdf:Property ;
+    rdfs:label "シニア関連の根拠"@ja ;
+    rdfs:comment "判定に使った規則と手がかり"@ja .
+
+ex:テーマ a rdf:Property ;
+    rdfs:label "テーマ"@ja ;
+    rdfs:comment "人が付けた分類(SKOSの概念)"@ja .
+
+ex:上限年齢 a rdf:Property ;
+    rdfs:label "上限年齢"@ja ;
+    rdfs:comment "参加できる年齢の上限"@ja .
+
+ex:位置の出典 a rdf:Property ;
+    rdfs:label "位置の出典"@ja ;
+    rdfs:comment "施設の緯度経度をどこから取ったか(オープンデータの名前、または国土地理院 住所検索API)"@ja .
+
+ex:回数 a rdf:Property ;
+    rdfs:label "回数"@ja ;
+    rdfs:comment "全何回か(原文に書かれているときだけ)"@ja .
+
+ex:定員の決め方 a rdf:Property ;
+    rdfs:label "定員の決め方"@ja ;
+    rdfs:comment "先着 / 抽選 / 選考"@ja .
+
+ex:対象 a rdf:Property ;
+    rdfs:label "対象"@ja ;
+    rdfs:comment "対象者の条件(原文の要約)"@ja .
+
+ex:提供場所 a rdf:Property ;
+    rdfs:label "提供場所"@ja ;
+    rdfs:comment "常設の相談窓口(ic:サービス型)が相談を受ける場所。値は ic:場所型"@ja .
+
+ex:施設 a rdf:Property ;
+    rdfs:label "施設"@ja ;
+    rdfs:comment "会場(ic:場所型)が入っている施設。値は facility/ の施設(ic:施設型)"@ja .
+
+ex:最低年齢 a rdf:Property ;
+    rdfs:label "最低年齢"@ja ;
+    rdfs:comment "参加できる年齢の下限"@ja .
+
+ex:申込要否 a rdf:Property ;
+    rdfs:label "申込要否"@ja ;
+    rdfs:comment "要 / 不要"@ja .
+
+ex:種別 a rdf:Property ;
+    rdfs:label "種別"@ja ;
+    rdfs:comment "催しか相談かの区別(催し / 相談)"@ja .
+
+ex:開催形式 a rdf:Property ;
+    rdfs:label "開催形式"@ja ;
+    rdfs:comment "単発 / 連続講座 / 複数回 / 期間中毎日 / 定期 / 常設"@ja .
+
+<https://h-kazuki-pixel.github.io/fukuoka-senior-events/theme/> a skos:ConceptScheme ;
+    skos:prefLabel "催しと相談のテーマ"@ja .
+

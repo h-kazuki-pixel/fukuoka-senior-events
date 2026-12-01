@@ -1,0 +1,32 @@
+PREFIX ic: <http://imi.go.jp/ns/core/rdf#>
+PREFIX schema: <https://schema.org/>
+PREFIX ex: <https://h-kazuki-pixel.github.io/fukuoka-senior-events/vocab#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+# 例1: 南区(e-Stat 標準地域コード 40134)で、12月1日以降に始まるシニア関連の催し
+SELECT ?name ?start ?place WHERE {
+  ?e a ic:イベント型 ; ex:シニア関連 true ; schema:name ?name ; schema:startDate ?start ;
+     dcterms:spatial <http://data.e-stat.go.jp/lod/sac/C40134-19720401> ;
+     schema:location/schema:name ?place .
+  FILTER(STR(?start) >= "2026-12-01")
+} ORDER BY ?start
+
+# 例2: 区ごと・テーマごとの件数
+# SELECT ?ward ?theme (COUNT(?e) AS ?n) WHERE {
+#   ?e a ic:イベント型 ; dcterms:spatial ?ward ; ex:テーマ ?theme .
+# } GROUP BY ?ward ?theme ORDER BY ?ward DESC(?n)
+
+# 例3: 担当校区から、いきいきセンター(ic:サービス型)を探す(例: 四箇田)
+# SELECT ?place ?tel WHERE {
+#   ?s a ic:サービス型 ; ex:対象 ?t ; schema:availableChannel/schema:name ?place ; ic:連絡先/ic:電話番号 ?tel .
+#   FILTER(CONTAINS(?t, "四箇田"))
+# }
+
+# 例4: ある地点(例: 福岡100プラザ城南 付近)から近い順に、シニア関連の催しがある施設を並べる
+#       施設(ic:施設型)は facility/ のURI。緯度経度は schema:geo に数値で入っている。
+# SELECT ?fname ?d2 WHERE {
+#   { SELECT DISTINCT ?f WHERE { ?e ex:シニア関連 true ; schema:location/schema:containedInPlace ?f . } }
+#   ?f schema:name ?fname ; schema:geo [ schema:latitude ?lat ; schema:longitude ?lon ] .
+#   BIND((?lat - 33.5448)*(?lat - 33.5448) + (?lon - 130.3717)*(?lon - 130.3717) AS ?d2)
+# } ORDER BY ?d2 LIMIT 10
