@@ -61,6 +61,7 @@ ISSUE_URL = {
     "令和8年10月15日号": "74d61791-6b5c-46e4-8900-55266c90c82f/download/20261015siseidayori_web.txt",
     "令和8年11月1日号": "b794955c-558e-4695-a17b-8f99da379572/download/20261101siseidayori_web.txt",
     "令和8年11月15日号": "f965290d-3e9d-4a17-b046-86559c695beb/download/20261115siseidayori_web.txt",
+    "令和8年12月1日号": "0359dfc3-f967-4035-a9b3-5fce1f206003/download/20261201siseidayori_web.txt",
 }
 SHISEI_PKG = "https://data.bodik.jp/dataset/42fb0ff8-5fe9-438f-a122-1bca3630db79/resource/"
 SHISEI_DATASET = "https://data.bodik.jp/dataset/401307_08shiseidayori"
@@ -344,7 +345,7 @@ def dataset_meta(g, n_ev, n_co):
     g.add((d, RDF.type, DCAT.Dataset))
     lit(g, d, DCTERMS.title, "福岡市の健康づくり・高齢者向けの催しと相談(市政だよりから作成)")
     lit(g, d, DCTERMS.description,
-        "福岡市政だよりテキスト版(令和8年4月15日号～11月15日号)と、いきいきセンターふくおか一覧から、"
+        "福岡市政だよりテキスト版(令和8年4月15日号～12月1日号)と、いきいきセンターふくおか一覧から、"
         f"健康づくりと高齢者に関係する催し{n_ev}件・相談{n_co}件を取り出し、1件ずつ構造化したデータ。"
         "個人が作成したもので、福岡市の公式データではない。")
     g.add((d, DCTERMS.license, URIRef("https://creativecommons.org/licenses/by/4.0/")))
