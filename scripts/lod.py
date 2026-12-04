@@ -46,6 +46,7 @@ SAC_BASE = "http://data.e-stat.go.jp/lod/sac/"
 
 # 出典号 → BODIK のリソースURL(市政だよりテキスト版)
 ISSUE_URL = {
+    "令和8年4月1日号": "907ccbf9-7f38-4c22-ae7b-0977a6b42208/download/20260401siseidayorisyusei_web.txt",
     "令和8年4月15日号": "8d5774fa-21d6-4b08-a813-9b546ee2894a/download/20260415siseidayorisyusei_web.txt",
     "令和8年5月1日号": "581ff5f5-8c51-4db6-8e4d-03a2fbe98e6d/download/20260501siseidayorisyusei_web.txt",
     "令和8年5月15日号": "9b4f808e-adac-4f3f-8d98-56fa3c6d69a5/download/20260515siseidayorisyusei_web.txt",
@@ -345,7 +346,7 @@ def dataset_meta(g, n_ev, n_co):
     g.add((d, RDF.type, DCAT.Dataset))
     lit(g, d, DCTERMS.title, "福岡市の健康づくり・高齢者向けの催しと相談(市政だよりから作成)")
     lit(g, d, DCTERMS.description,
-        "福岡市政だよりテキスト版(令和8年4月15日号～12月1日号)と、いきいきセンターふくおか一覧から、"
+        "福岡市政だよりテキスト版(令和8年4月1日号～12月1日号)と、いきいきセンターふくおか一覧から、"
         f"健康づくりと高齢者に関係する催し{n_ev}件・相談{n_co}件を取り出し、1件ずつ構造化したデータ。"
         "個人が作成したもので、福岡市の公式データではない。")
     g.add((d, DCTERMS.license, URIRef("https://creativecommons.org/licenses/by/4.0/")))

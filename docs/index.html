@@ -25,13 +25,13 @@ ul.list{columns:2;font-size:.92rem}footer{margin-top:2.5rem;font-size:.82rem;col
   },
   "@id": "https://h-kazuki-pixel.github.io/fukuoka-senior-events/dataset",
   "@type": "dcat:Dataset",
-  "dcterms:description": "福岡市政だよりテキスト版(令和8年4月15日号～12月1日号)と、いきいきセンターふくおか一覧から、健康づくりと高齢者に関係する催し899件・相談335件を取り出し、1件ずつ構造化したデータ。個人が作成したもので、福岡市の公式データではない。",
+  "dcterms:description": "福岡市政だよりテキスト版(令和8年4月1日号～12月1日号)と、いきいきセンターふくおか一覧から、健康づくりと高齢者に関係する催し953件・相談341件を取り出し、1件ずつ構造化したデータ。個人が作成したもので、福岡市の公式データではない。",
   "dcterms:license": {
     "@id": "https://creativecommons.org/licenses/by/4.0/"
   },
   "dcterms:modified": {
     "@type": "xsd:date",
-    "@value": "2026-12-02"
+    "@value": "2026-12-04"
   },
   "dcterms:rights": "元データの出典: 福岡市「福岡市 市政だより(令和8年度)」「福岡市 いきいきセンターふくおか(全市・各区一覧)」(福岡市オープンデータ、CC BY 4.0)。このデータは元データを加工して作成した。会場の住所・緯度経度は、福岡市オープンデータの施設一覧(公民館、市民センター、市役所・区役所・保健福祉センター、図書館、公共施設一覧(スポーツ施設・文化施設)、市の施設)を使い、そこにない施設は市などの公式ページの住所から国土地理院の住所検索APIで位置を求めた。",
   "dcterms:source": [
@@ -75,8 +75,8 @@ ul.list{columns:2;font-size:.92rem}footer{margin-top:2.5rem;font-size:.82rem;col
 1件ずつ構造化したデータです。日時・会場・対象年齢・料金・申し込み方法・問い合わせ先を、そのまま使える形にしています。</p>
 <div class="note">個人が作ったデータで、福岡市の公式データではありません。参加する前に、問い合わせ先か市政だよりで内容を確かめてください。</div>
 <h2>中身</h2>
-<ul><li>日付のある催し・相談 1164件</li><li>常設の相談窓口 70件(いきいきセンターふくおか など)</li>
-<li>会場の施設 176か所(緯度経度つき)</li></ul>
+<ul><li>日付のある催し・相談 1218件</li><li>常設の相談窓口 76件(いきいきセンターふくおか など)</li>
+<li>会場の施設 181か所(緯度経度つき)</li></ul>
 <p>催しと相談は1件ずつURIを持ちます(例: <a href="id/fukuoka-ikiikicenter-20240520-001.html">いきいきセンターふくおか 東第1</a>)。
 会場は施設のURIに、区は e-Stat 統計LODの標準地域コードに、テーマは<a href="theme/index.html">テーマの一覧</a>にリンクしています。</p>
 <h2>ダウンロード</h2><ul><li><a href="download/events.csv">events.csv</a> … 催し(本データの列)</li><li><a href="download/consultations.csv">consultations.csv</a> … 相談(本データの列)</li><li><a href="download/events_std.csv">events_std.csv</a> … 催し(自治体標準オープンデータセット「イベント一覧」の32項目+独自の列)</li><li><a href="download/consultations_std.csv">consultations_std.csv</a> … 相談(同上)</li><li><a href="download/data.ttl">data.ttl</a> … RDF(Turtle)</li><li><a href="download/data.jsonld">data.jsonld</a> … RDF(JSON-LD)</li><li><a href="download/vocab.ttl">vocab.ttl</a> … 独自の語彙とテーマ(Turtle)</li><li><a href="download/queries.rq">queries.rq</a> … SPARQLの例</li></ul>
