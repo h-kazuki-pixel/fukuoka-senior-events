@@ -1,0 +1,61 @@
+# 毎日、その日の日付でカード・電話の一覧・サイトを作り直して公開する。
+# - 終わった催しや申込締切を過ぎた催しが、カードと電話から自動で消える
+# - 中身が変わったときだけコミットする(同じ入力なら同じ出力になるようにしてある)
+# - おさそい電話(ElevenLabs)のプロンプトも、変わっていれば入れ替える
+name: 毎日の作り直しと公開
+
+on:
+  schedule:
+    - cron: "37 19 * * *"   # 毎日 日本時間 4:37
+  workflow_dispatch:         # Actions の画面から手で動かすこともできる
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-rebuild
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONHASHSEED: "0"    # 出力の並びを毎回そろえる
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: 作り直す
+        run: |
+          D=$(TZ=Asia/Tokyo date +%F)
+          echo "基準日: $D"
+          python3 scripts/build.py
+          python3 scripts/lod.py
+          python3 scripts/card_build.py "$D"
+          python3 scripts/agent_list.py "$D"
+          python3 scripts/agent_prompt.py "$D"
+          python3 scripts/site.py
+
+      - name: 変わっていれば公開する
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "変更なし"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "毎日の作り直し: $(TZ=Asia/Tokyo date +%F)"
+          git push
+
+      - name: おさそい電話のプロンプトを入れ替える
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: python3 scripts/elevenlabs_update.py

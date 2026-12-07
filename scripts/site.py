@@ -128,7 +128,9 @@ def write(path, text):
 
 
 def main():
-    g = Graph().parse(OUT / "lod" / "data.ttl")
+    # data.ttl を読み直すと空白ノードの名前が毎回変わり、全ページに差分が出る。lod.py と同じ手順で作り直して名前をそろえる
+    import lod
+    g = lod.build_graph()[0]
     v = Graph().parse(OUT / "lod" / "vocab.ttl")
     full = g + v
     labels = {}
