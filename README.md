@@ -59,11 +59,23 @@
 
 ```
 pip install -r requirements.txt
+export PYTHONHASHSEED=0                     # 出力の並びを毎回そろえる
+D=$(TZ=Asia/Tokyo date +%F)                 # 基準日(この日以降に参加できる催しを使う)
 python3 scripts/build.py
 python3 scripts/lod.py
-python3 scripts/card_build.py 2026-12-01   # この日以降の催しでカードを作る
+python3 scripts/card_build.py "$D"          # おさそいカード
+python3 scripts/agent_list.py "$D"          # 電話で案内する一覧
+python3 scripts/agent_prompt.py "$D"        # 電話のプロンプト agent/prompt.md
 python3 scripts/site.py
 ```
+
+同じ入力と同じ基準日なら、毎回まったく同じファイルができます。
+
+### 毎日の自動更新
+
+`.github/workflows/daily-rebuild.yml` が毎日 日本時間 4:37 に上の手順をその日の日付で実行し、変わったファイルがあればコミットしてサイトを更新します。終わった催しや申込締切を過ぎた催しは、カードと電話から自動で消えます。
+
+続けて `scripts/elevenlabs_update.py` が、おさそい電話(ElevenLabs のエージェント)のプロンプトを `agent/prompt.md` と同じ内容に入れ替えます。リポジトリの Secrets に `ELEVENLABS_API_KEY` がないときは、この手順だけ飛ばします。
 
 新しい号を足すときは、BODIK から市政だよりのテキスト版を `raw/` に置き、手順1から行います。
 

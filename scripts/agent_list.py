@@ -110,6 +110,10 @@ def usable(r):
     return (r["終了日"] or r["開始日"]) >= TODAY
 
 
+# 一覧に出てくる年月(プロンプトの「年は、…」の文を作るのに使う)
+MONTHS = set()
+
+
 def lines(path, kind):
     rows = [r for r in csv.DictReader(open(path, encoding="utf-8-sig")) if usable(r)
             and not r["イベント名"].startswith("いきいきセンターふくおか")]
@@ -121,6 +125,10 @@ def lines(path, kind):
         groups.setdefault(key, []).append(r)
     out = []
     for (ward, *_), rs in groups.items():
+        for x in rs:
+            for k in ("開始日", "終了日"):
+                if x[k] and x[k][:7] >= TODAY[:7]:
+                    MONTHS.add(x[k][:7])
         r = rs[0]
         if r["開催形式"] == "常設":
             when = r["日程(要約)"] or "いつでも"
@@ -160,3 +168,4 @@ ik = ikiiki_lines()
 (BASE / "agent/ikiiki.txt").write_text("\n".join(ik), encoding="utf-8")
 print("いきいき", len(ik), sum(map(len, ik)))
 print(len(ev), len(co), sum(map(len, ev)), sum(map(len, co)))
+(BASE / "agent/months.txt").write_text("\n".join(sorted(MONTHS)), encoding="utf-8")

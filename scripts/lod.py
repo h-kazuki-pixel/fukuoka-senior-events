@@ -146,8 +146,13 @@ def lit(g, s, p, v, dt=None):
         g.add((s, p, Literal(v, datatype=dt) if dt else Literal(v)))
 
 
+_BN = [0]
+
+
 def bnode(g, s, p, cls=None):
-    b = BNode()
+    # 何度作り直しても同じ出力になるよう、空白ノードの名前は作った順の番号にする
+    _BN[0] += 1
+    b = BNode(f"b{_BN[0]}")
     g.add((s, p, b))
     if cls is not None:
         g.add((b, RDF.type, cls))
@@ -358,7 +363,8 @@ def dataset_meta(g, n_ev, n_co):
     for key in ("kouminkan", "shimincenter", "shikuyakusho", "toshokan", "sports", "culture", "shisetsu"):
         g.add((d, DCTERMS.source, URIRef(facilities.SOURCES[key][1])))
     g.add((d, DCTERMS.spatial, URIRef(SAC_BASE + SAC_CITY)))
-    lit(g, d, DCTERMS.modified, datetime.date.today().isoformat(), XSD.date)
+    # 更新日は、作り直した日ではなく、取り込んだ市政だよりの最新号の日付にする(毎日の作り直しで値が変わらないように)
+    lit(g, d, DCTERMS.modified, latest_issue(), XSD.date)
     lit(g, d, DCTERMS.rights,
         "元データの出典: 福岡市「福岡市 市政だより(令和8年度)」「福岡市 いきいきセンターふくおか(全市・各区一覧)」"
         "(福岡市オープンデータ、CC BY 4.0)。このデータは元データを加工して作成した。"
@@ -397,11 +403,18 @@ def vocab():
     return g
 
 
-def main():
+def latest_issue():
+    days = sorted(m.group(1) for f in (ROOT / "raw").glob("*siseidayori_web.txt")
+                  if (m := re.match(r"(\d{8})siseidayori", f.name)))
+    d = days[-1]
+    return f"{d[:4]}-{d[4:6]}-{d[6:]}"
+
+
+def build_graph():
+    """催し・相談・施設のRDFを作る。site.py からも呼ぶ(空白ノードの名前をそろえるため)。"""
+    _BN[0] = 0
     ev = read("events.csv")
     co = read("consultations.csv")
-    write_std(ev, "events_std.csv")
-    write_std(co, "consultations_std.csv")
     g = Graph()
     for p, ns in (("ic", IC), ("schema", SCHEMA), ("ex", EX), ("dcterms", DCTERMS), ("dcat", DCAT), ("xsd", XSD),
                   ("rdfs", RDFS), ("theme", THEME), ("id", ID), ("facility", FAC)):
@@ -413,6 +426,13 @@ def main():
             used.setdefault(r["施設ID"], r)
     add_facilities(g, used)
     dataset_meta(g, len(ev), len(co))
+    return g, ev, co
+
+
+def main():
+    g, ev, co = build_graph()
+    write_std(ev, "events_std.csv")
+    write_std(co, "consultations_std.csv")
     (OUT / "lod").mkdir(exist_ok=True)
     g.serialize(OUT / "lod" / "data.ttl", format="turtle")
     ctx = {"ic": str(IC), "schema": str(SCHEMA), "ex": str(EX), "dcterms": str(DCTERMS), "dcat": str(DCAT),
