@@ -39,6 +39,49 @@ def geocode(addr):
     return f"{lat:.6f}", f"{lon:.6f}", title
 
 
+CHOME_LABEL = "国土地理院 住所検索API(町丁目の代表点。会場の建物の位置ではない)"
+ONLINE_LABEL = "オンラインのため位置なし"
+UNKNOWN_LABEL = "会場が記事に書かれていないため位置なし"
+_CHOME = None
+_CHOME_MAP = None
+
+
+def chome_address(venue, ward, shozai):
+    """施設データにない会場の町丁目住所(福岡市…)。会場名の対応表 data/venue_chome.csv を先に見て、なければ記事の所在地表記を使う。"""
+    global _CHOME_MAP
+    if _CHOME_MAP is None:
+        p = os.path.join(ROOT, "data", "venue_chome.csv")
+        _CHOME_MAP = {z2h(r["会場名"]): r for r in csv.DictReader(open(p, encoding="utf-8"))} if os.path.exists(p) else {}
+    hit = _CHOME_MAP.get(z2h(venue))
+    if hit:
+        return z2h(hit["町丁目"]), hit["出典"]
+    a = z2h(shozai)
+    if not a:
+        return "", ""
+    if not re.match(r"(東区|博多区|中央区|南区|城南区|早良区|西区)", a):
+        if not ward:
+            return "", ""
+        a = ward + a
+    return "福岡市" + a, "記事の所在地表記"
+
+
+def geocode_chome(addr):
+    """町丁目住所から (緯度, 経度, 一致した住所)。data/geocode_chome_raw.json を引くだけ。"""
+    global _CHOME
+    if _CHOME is None:
+        p = os.path.join(ROOT, "data", "geocode_chome_raw.json")
+        _CHOME = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    hit = _CHOME.get(addr)
+    if not hit:
+        return None
+    title, lat, lon = hit[0]
+    return f"{lat:.6f}", f"{lon:.6f}", title
+
+
+def is_online(venue):
+    return any(k in (venue or "") for k in ("オンライン", "自宅等", "Zoom"))
+
+
 WARDS = ["東区", "博多区", "中央区", "南区", "城南区", "早良区", "西区"]
 
 
@@ -113,7 +156,12 @@ ALIAS = {
     "福岡市民ホール": None,
     "総合図書館": "総合図書館",
     "市役所": "福岡市役所(本庁舎)",
-    "さいとぴあ体育館": None,
+    "さいとぴあ体育館": "西部地域交流センター",
+    "さいとぴあ前": "西部地域交流センター",
+    "市民福祉プラザ他": "福岡市市民福祉プラザ",
+    "油山市民の森エリア": "油山市民の森",
+    "ABURAYAMA FUKUOKA": "油山市民の森",
+    "ABURAYAMA": "油山市民の森",
     "福浜公園": None,
     # 区役所の別館は、保健福祉センターの建物(市「保健所へのお問い合わせ」ページの住所で確認)
     "東区役所別館": "東区保健福祉センター",

@@ -31,9 +31,9 @@ ul.list{columns:2;font-size:.92rem}footer{margin-top:2.5rem;font-size:.82rem;col
   },
   "dcterms:modified": {
     "@type": "xsd:date",
-    "@value": "2026-12-04"
+    "@value": "2026-12-07"
   },
-  "dcterms:rights": "元データの出典: 福岡市「福岡市 市政だより(令和8年度)」「福岡市 いきいきセンターふくおか(全市・各区一覧)」(福岡市オープンデータ、CC BY 4.0)。このデータは元データを加工して作成した。会場の住所・緯度経度は、福岡市オープンデータの施設一覧(公民館、市民センター、市役所・区役所・保健福祉センター、図書館、公共施設一覧(スポーツ施設・文化施設)、市の施設)を使い、そこにない施設は市などの公式ページの住所から国土地理院の住所検索APIで位置を求めた。",
+  "dcterms:rights": "元データの出典: 福岡市「福岡市 市政だより(令和8年度)」「福岡市 いきいきセンターふくおか(全市・各区一覧)」(福岡市オープンデータ、CC BY 4.0)。このデータは元データを加工して作成した。会場の住所・緯度経度は、福岡市オープンデータの施設一覧(公民館、市民センター、市役所・区役所・保健福祉センター、図書館、公共施設一覧(スポーツ施設・文化施設)、市の施設)を使い、そこにない施設は市などの公式ページの住所から国土地理院の住所検索APIで位置を求めた。施設が見つからない民間の会場などは、記事に書かれた町丁目の代表点を国土地理院の住所検索APIで求め、位置の出典にその旨を書いた。オンラインの催しなどは位置を付けず、位置の出典に理由を書いた。",
   "dcterms:source": [
     {
       "@id": "https://data.bodik.jp/dataset/2c6e18ad-0714-4146-afae-d73e1407aa03/resource/2276848d-74b4-45fb-8df5-0f308b1c0601/download/opendata_54.csv"
@@ -76,7 +76,7 @@ ul.list{columns:2;font-size:.92rem}footer{margin-top:2.5rem;font-size:.82rem;col
 <div class="note">個人が作ったデータで、福岡市の公式データではありません。参加する前に、問い合わせ先か市政だよりで内容を確かめてください。</div>
 <h2>中身</h2>
 <ul><li>日付のある催し・相談 1218件</li><li>常設の相談窓口 76件(いきいきセンターふくおか など)</li>
-<li>会場の施設 181か所(緯度経度つき)</li></ul>
+<li>会場の施設 182か所(緯度経度つき)</li></ul>
 <p>催しと相談は1件ずつURIを持ちます(例: <a href="id/fukuoka-ikiikicenter-20240520-001.html">いきいきセンターふくおか 東第1</a>)。
 会場は施設のURIに、区は e-Stat 統計LODの標準地域コードに、テーマは<a href="theme/index.html">テーマの一覧</a>にリンクしています。</p>
 <h2>ダウンロード</h2><ul><li><a href="download/events.csv">events.csv</a> … 催し(本データの列)</li><li><a href="download/consultations.csv">consultations.csv</a> … 相談(本データの列)</li><li><a href="download/events_std.csv">events_std.csv</a> … 催し(自治体標準オープンデータセット「イベント一覧」の32項目+独自の列)</li><li><a href="download/consultations_std.csv">consultations_std.csv</a> … 相談(同上)</li><li><a href="download/data.ttl">data.ttl</a> … RDF(Turtle)</li><li><a href="download/data.jsonld">data.jsonld</a> … RDF(JSON-LD)</li><li><a href="download/vocab.ttl">vocab.ttl</a> … 独自の語彙とテーマ(Turtle)</li><li><a href="download/queries.rq">queries.rq</a> … SPARQLの例</li></ul>

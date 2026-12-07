@@ -61,7 +61,7 @@ ex:上限年齢 a rdf:Property ;
 
 ex:位置の出典 a rdf:Property ;
     rdfs:label "位置の出典"@ja ;
-    rdfs:comment "施設の緯度経度をどこから取ったか(オープンデータの名前、または国土地理院 住所検索API)"@ja .
+    rdfs:comment "緯度経度をどこから取ったか(オープンデータの名前、国土地理院 住所検索APIの住所または町丁目の代表点)。位置がないときはその理由"@ja .
 
 ex:回数 a rdf:Property ;
     rdfs:label "回数"@ja ;

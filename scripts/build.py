@@ -168,6 +168,16 @@ def place(rows):
             continue
         f, how = m.match(r["場所名称"], r["区"])
         if not f:
+            if facilities.is_online(r["場所名称"]):
+                r["位置の出典"] = facilities.ONLINE_LABEL
+                continue
+            if not r["場所名称"] or r["場所名称"].startswith("会場は"):
+                r["位置の出典"] = facilities.UNKNOWN_LABEL
+                continue
+            addr, _src = facilities.chome_address(r["場所名称"], r["区"], r["所在地表記"])
+            g = facilities.geocode_chome(addr) if addr else None
+            if g:
+                r.update({"緯度": g[0], "経度": g[1], "位置の出典": facilities.CHOME_LABEL})
             continue
         r.update({"施設ID": f["id"], "施設名称(照合先)": f["name"], "施設住所": f["addr"],
                   "緯度": f["lat"], "経度": f["lon"], "位置の出典": f["pos_src"]})

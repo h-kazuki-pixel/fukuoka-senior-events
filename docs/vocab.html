@@ -25,63 +25,15 @@ ul.list{columns:2;font-size:.92rem}footer{margin-top:2.5rem;font-size:.82rem;col
   },
   "@graph": [
     {
-      "@id": "ex:申込要否",
+      "@id": "ex:施設",
       "@type": "rdf:Property",
       "rdfs:comment": {
         "@language": "ja",
-        "@value": "要 / 不要"
+        "@value": "会場(ic:場所型)が入っている施設。値は facility/ の施設(ic:施設型)"
       },
       "rdfs:label": {
         "@language": "ja",
-        "@value": "申込要否"
-      }
-    },
-    {
-      "@id": "ex:種別",
-      "@type": "rdf:Property",
-      "rdfs:comment": {
-        "@language": "ja",
-        "@value": "催しか相談かの区別(催し / 相談)"
-      },
-      "rdfs:label": {
-        "@language": "ja",
-        "@value": "種別"
-      }
-    },
-    {
-      "@id": "ex:回数",
-      "@type": "rdf:Property",
-      "rdfs:comment": {
-        "@language": "ja",
-        "@value": "全何回か(原文に書かれているときだけ)"
-      },
-      "rdfs:label": {
-        "@language": "ja",
-        "@value": "回数"
-      }
-    },
-    {
-      "@id": "ex:定員の決め方",
-      "@type": "rdf:Property",
-      "rdfs:comment": {
-        "@language": "ja",
-        "@value": "先着 / 抽選 / 選考"
-      },
-      "rdfs:label": {
-        "@language": "ja",
-        "@value": "定員の決め方"
-      }
-    },
-    {
-      "@id": "ex:位置の出典",
-      "@type": "rdf:Property",
-      "rdfs:comment": {
-        "@language": "ja",
-        "@value": "施設の緯度経度をどこから取ったか(オープンデータの名前、または国土地理院 住所検索API)"
-      },
-      "rdfs:label": {
-        "@language": "ja",
-        "@value": "位置の出典"
+        "@value": "施設"
       }
     },
     {
@@ -97,75 +49,15 @@ ul.list{columns:2;font-size:.92rem}footer{margin-top:2.5rem;font-size:.82rem;col
       }
     },
     {
-      "@id": "ex:上限年齢",
+      "@id": "ex:定員の決め方",
       "@type": "rdf:Property",
       "rdfs:comment": {
         "@language": "ja",
-        "@value": "参加できる年齢の上限"
+        "@value": "先着 / 抽選 / 選考"
       },
       "rdfs:label": {
         "@language": "ja",
-        "@value": "上限年齢"
-      }
-    },
-    {
-      "@id": "ex:対象",
-      "@type": "rdf:Property",
-      "rdfs:comment": {
-        "@language": "ja",
-        "@value": "対象者の条件(原文の要約)"
-      },
-      "rdfs:label": {
-        "@language": "ja",
-        "@value": "対象"
-      }
-    },
-    {
-      "@id": "ex:開催形式",
-      "@type": "rdf:Property",
-      "rdfs:comment": {
-        "@language": "ja",
-        "@value": "単発 / 連続講座 / 複数回 / 期間中毎日 / 定期 / 常設"
-      },
-      "rdfs:label": {
-        "@language": "ja",
-        "@value": "開催形式"
-      }
-    },
-    {
-      "@id": "ex:シニア関連",
-      "@type": "rdf:Property",
-      "rdfs:comment": {
-        "@language": "ja",
-        "@value": "高齢者に関係する内容か(判定規則は SCHEMA.md)"
-      },
-      "rdfs:label": {
-        "@language": "ja",
-        "@value": "シニア関連"
-      }
-    },
-    {
-      "@id": "ex:シニア関連の根拠",
-      "@type": "rdf:Property",
-      "rdfs:comment": {
-        "@language": "ja",
-        "@value": "判定に使った規則と手がかり"
-      },
-      "rdfs:label": {
-        "@language": "ja",
-        "@value": "シニア関連の根拠"
-      }
-    },
-    {
-      "@id": "ex:施設",
-      "@type": "rdf:Property",
-      "rdfs:comment": {
-        "@language": "ja",
-        "@value": "会場(ic:場所型)が入っている施設。値は facility/ の施設(ic:施設型)"
-      },
-      "rdfs:label": {
-        "@language": "ja",
-        "@value": "施設"
+        "@value": "定員の決め方"
       }
     },
     {
@@ -181,6 +73,18 @@ ul.list{columns:2;font-size:.92rem}footer{margin-top:2.5rem;font-size:.82rem;col
       }
     },
     {
+      "@id": "ex:回数",
+      "@type": "rdf:Property",
+      "rdfs:comment": {
+        "@language": "ja",
+        "@value": "全何回か(原文に書かれているときだけ)"
+      },
+      "rdfs:label": {
+        "@language": "ja",
+        "@value": "回数"
+      }
+    },
+    {
       "@id": "ex:テーマ",
       "@type": "rdf:Property",
       "rdfs:comment": {
@@ -191,12 +95,108 @@ ul.list{columns:2;font-size:.92rem}footer{margin-top:2.5rem;font-size:.82rem;col
         "@language": "ja",
         "@value": "テーマ"
       }
+    },
+    {
+      "@id": "ex:上限年齢",
+      "@type": "rdf:Property",
+      "rdfs:comment": {
+        "@language": "ja",
+        "@value": "参加できる年齢の上限"
+      },
+      "rdfs:label": {
+        "@language": "ja",
+        "@value": "上限年齢"
+      }
+    },
+    {
+      "@id": "ex:シニア関連",
+      "@type": "rdf:Property",
+      "rdfs:comment": {
+        "@language": "ja",
+        "@value": "高齢者に関係する内容か(判定規則は SCHEMA.md)"
+      },
+      "rdfs:label": {
+        "@language": "ja",
+        "@value": "シニア関連"
+      }
+    },
+    {
+      "@id": "ex:対象",
+      "@type": "rdf:Property",
+      "rdfs:comment": {
+        "@language": "ja",
+        "@value": "対象者の条件(原文の要約)"
+      },
+      "rdfs:label": {
+        "@language": "ja",
+        "@value": "対象"
+      }
+    },
+    {
+      "@id": "ex:種別",
+      "@type": "rdf:Property",
+      "rdfs:comment": {
+        "@language": "ja",
+        "@value": "催しか相談かの区別(催し / 相談)"
+      },
+      "rdfs:label": {
+        "@language": "ja",
+        "@value": "種別"
+      }
+    },
+    {
+      "@id": "ex:位置の出典",
+      "@type": "rdf:Property",
+      "rdfs:comment": {
+        "@language": "ja",
+        "@value": "緯度経度をどこから取ったか(オープンデータの名前、国土地理院 住所検索APIの住所または町丁目の代表点)。位置がないときはその理由"
+      },
+      "rdfs:label": {
+        "@language": "ja",
+        "@value": "位置の出典"
+      }
+    },
+    {
+      "@id": "ex:シニア関連の根拠",
+      "@type": "rdf:Property",
+      "rdfs:comment": {
+        "@language": "ja",
+        "@value": "判定に使った規則と手がかり"
+      },
+      "rdfs:label": {
+        "@language": "ja",
+        "@value": "シニア関連の根拠"
+      }
+    },
+    {
+      "@id": "ex:申込要否",
+      "@type": "rdf:Property",
+      "rdfs:comment": {
+        "@language": "ja",
+        "@value": "要 / 不要"
+      },
+      "rdfs:label": {
+        "@language": "ja",
+        "@value": "申込要否"
+      }
+    },
+    {
+      "@id": "ex:開催形式",
+      "@type": "rdf:Property",
+      "rdfs:comment": {
+        "@language": "ja",
+        "@value": "単発 / 連続講座 / 複数回 / 期間中毎日 / 定期 / 常設"
+      },
+      "rdfs:label": {
+        "@language": "ja",
+        "@value": "開催形式"
+      }
     }
   ]
 }</script></head><body>
 <nav><a href="index.html">データセットのトップ</a> ・ <a href="vocab.html">独自の語彙</a> ・ <a href="theme/index.html">テーマ</a></nav>
 <h1>独自の語彙(ex:)</h1><div class="uri">https://h-kazuki-pixel.github.io/fukuoka-senior-events/vocab#</div>
-<p>このデータだけで使うプロパティです。共通語彙基盤(ic:)と schema.org にないものだけを定義しています。Turtle は <a href="download/vocab.ttl">vocab.ttl</a>。</p><table><tr id="シニア関連"><th>ex:シニア関連</th><td>高齢者に関係する内容か(判定規則は SCHEMA.md)</td></tr><tr id="シニア関連の根拠"><th>ex:シニア関連の根拠</th><td>判定に使った規則と手がかり</td></tr><tr id="テーマ"><th>ex:テーマ</th><td>人が付けた分類(SKOSの概念)</td></tr><tr id="上限年齢"><th>ex:上限年齢</th><td>参加できる年齢の上限</td></tr><tr id="位置の出典"><th>ex:位置の出典</th><td>施設の緯度経度をどこから取ったか(オープンデータの名前、または国土地理院 住所検索API)</td></tr><tr id="回数"><th>ex:回数</th><td>全何回か(原文に書かれているときだけ)</td></tr><tr id="定員の決め方"><th>ex:定員の決め方</th><td>先着 / 抽選 / 選考</td></tr><tr id="対象"><th>ex:対象</th><td>対象者の条件(原文の要約)</td></tr><tr id="提供場所"><th>ex:提供場所</th><td>常設の相談窓口(ic:サービス型)が相談を受ける場所。値は ic:場所型</td></tr><tr id="施設"><th>ex:施設</th><td>会場(ic:場所型)が入っている施設。値は facility/ の施設(ic:施設型)</td></tr><tr id="最低年齢"><th>ex:最低年齢</th><td>参加できる年齢の下限</td></tr><tr id="申込要否"><th>ex:申込要否</th><td>要 / 不要</td></tr><tr id="種別"><th>ex:種別</th><td>催しか相談かの区別(催し / 相談)</td></tr><tr id="開催形式"><th>ex:開催形式</th><td>単発 / 連続講座 / 複数回 / 期間中毎日 / 定期 / 常設</td></tr></table>
+<p>このデータだけで使うプロパティです。共通語彙基盤(ic:)と schema.org にないものだけを定義しています。Turtle は <a href="download/vocab.ttl">vocab.ttl</a>。</p><table><tr id="シニア関連"><th>ex:シニア関連</th><td>高齢者に関係する内容か(判定規則は SCHEMA.md)</td></tr><tr id="シニア関連の根拠"><th>ex:シニア関連の根拠</th><td>判定に使った規則と手がかり</td></tr><tr id="テーマ"><th>ex:テーマ</th><td>人が付けた分類(SKOSの概念)</td></tr><tr id="上限年齢"><th>ex:上限年齢</th><td>参加できる年齢の上限</td></tr><tr id="位置の出典"><th>ex:位置の出典</th><td>緯度経度をどこから取ったか(オープンデータの名前、国土地理院 住所検索APIの住所または町丁目の代表点)。位置がないときはその理由</td></tr><tr id="回数"><th>ex:回数</th><td>全何回か(原文に書かれているときだけ)</td></tr><tr id="定員の決め方"><th>ex:定員の決め方</th><td>先着 / 抽選 / 選考</td></tr><tr id="対象"><th>ex:対象</th><td>対象者の条件(原文の要約)</td></tr><tr id="提供場所"><th>ex:提供場所</th><td>常設の相談窓口(ic:サービス型)が相談を受ける場所。値は ic:場所型</td></tr><tr id="施設"><th>ex:施設</th><td>会場(ic:場所型)が入っている施設。値は facility/ の施設(ic:施設型)</td></tr><tr id="最低年齢"><th>ex:最低年齢</th><td>参加できる年齢の下限</td></tr><tr id="申込要否"><th>ex:申込要否</th><td>要 / 不要</td></tr><tr id="種別"><th>ex:種別</th><td>催しか相談かの区別(催し / 相談)</td></tr><tr id="開催形式"><th>ex:開催形式</th><td>単発 / 連続講座 / 複数回 / 期間中毎日 / 定期 / 常設</td></tr></table>
 <footer>個人が福岡市のオープンデータ(CC BY 4.0)を加工して作ったデータです。福岡市の公式データではありません。
 このデータのライセンスは CC BY 4.0 です。出典は<a href="dataset.html">データセットの説明</a>にあります。</footer>
 </body></html>
